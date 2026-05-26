@@ -2,11 +2,14 @@ from flask import Flask, render_template, redirect, request, flash
 import os
 import sys
 import json
+import secrets
 from main import CityTrip
 
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "mykey"
+# Load the session key from the environment; fall back to a random per-process
+# key for local dev so no secret is ever committed.
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", secrets.token_hex(16))
 
 form_data = {}
 
@@ -107,7 +110,7 @@ def planstart():
             form_data["budget"] = float(budget)
             return redirect("map")
 
-    list_cities = cities.copy()
+    list_cities = list_available_cities()
     return render_template("planstart.html", list_cities=list_cities)
 
 
@@ -172,7 +175,11 @@ def final():
     )
     solutions = city_obj.main()
 
-    return render_template("final.html", solutions=solutions)
+    return render_template(
+        "final.html",
+        solutions=solutions,
+        mapbox_token=os.environ.get("MAPBOX_TOKEN", ""),
+    )
 
 
 @app.route('/git')
@@ -196,8 +203,19 @@ def load_data(city):
         sys.exit(-1)
 
 
+def list_available_cities():
+    """City names inferred from the data/attractions_<city>.json files.
+
+    Computed on demand so the value is available no matter how the app is
+    started (``flask run``/gunicorn as well as ``python app.py``).
+    """
+    data_dir = os.path.join(os.getcwd(), 'data')
+    return [
+        f.split('.')[0].split('_')[1]
+        for f in os.listdir(data_dir)
+        if os.path.isfile(os.path.join(data_dir, f)) and "attractions" in f
+    ]
+
+
 if __name__ == "__main__":
-    mypath = os.path.join(os.getcwd(), 'data')
-    onlyfiles = [f for f in os.listdir(mypath) if os.path.isfile(os.path.join(mypath, f))]
-    cities = [f.split('.')[0].split('_')[1] for f in onlyfiles if "attractions" in f]
     app.run(debug=True)

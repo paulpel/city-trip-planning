@@ -63,7 +63,7 @@
             L.latLng({{cord.0}}, {{cord.1}}),
             {% endfor %}
         ],
-        router: L.Routing.mapbox('pk.eyJ1IjoicGF3cGVsIiwiYSI6ImNsYWt1eTNlczA0MjAzc245bzNoM2hxNTAifQ.2APPGKplEbJHyZGXhbaiZA', {"profile": "mapbox/walking"}),
+        router: L.Routing.mapbox('{{ mapbox_token }}', {"profile": "mapbox/walking"}),
         routeWhileDragging: false,
     }).addTo(map1);
 
@@ -84,7 +84,7 @@
             L.latLng({{cord.0}}, {{cord.1}}),
             {% endfor %}
         ],
-        router: L.Routing.mapbox('pk.eyJ1IjoicGF3cGVsIiwiYSI6ImNsYWt1eTNlczA0MjAzc245bzNoM2hxNTAifQ.2APPGKplEbJHyZGXhbaiZA', {"profile": "mapbox/walking"}),
+        router: L.Routing.mapbox('{{ mapbox_token }}', {"profile": "mapbox/walking"}),
         routeWhileDragging: false
     }).addTo(map2);
 
@@ -100,7 +100,7 @@
             L.latLng({{cord.0}}, {{cord.1}}),
             {% endfor %}
         ],
-        router: L.Routing.mapbox('pk.eyJ1IjoicGF3cGVsIiwiYSI6ImNsYWt1eTNlczA0MjAzc245bzNoM2hxNTAifQ.2APPGKplEbJHyZGXhbaiZA', {"profile": "mapbox/walking"}),
+        router: L.Routing.mapbox('{{ mapbox_token }}', {"profile": "mapbox/walking"}),
         routeWhileDragging: false
     }).addTo(map3);
 
